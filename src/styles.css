@@ -1,0 +1,21 @@
+:root {
+  --bg: #ffffff;
+  --fg: #0d1f3c;
+  --accent: #1aa3c9;
+  --gray: #f2f5f9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.app {
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
