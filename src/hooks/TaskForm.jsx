@@ -3,12 +3,17 @@ import { useState } from 'react';
 
 export default function TaskForm({ addTask }) {
   const [title, setTitle] = useState('');
+  const [showError, setShowError] = useState(false)
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    if (!title.trim()) return;
+    if (!title.trim()){
+      setShowError(true);
+    return;
+    }
 
+    setShowError(false);
     addTask(title);
     setTitle('');
   };
@@ -23,11 +28,21 @@ export default function TaskForm({ addTask }) {
         id="task-title"
         type="text"
         value={title}
-        onChange={(event) => setTitle(event.target.value)}
+        onChange={(event) => {
+        setTitle(event.target.value);
+        setShowError(false);
+        }}
         placeholder="Saisir une tâche..."
       />
 
-      <button type="submit">
+      {showError && (
+        <p className="error-message">
+          Veuillez saisir une tache avant de continuer
+        </p>
+      )}
+
+      <button
+      type="submit">
         Ajouter
       </button>
     </form>
