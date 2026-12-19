@@ -14,7 +14,9 @@ export default function App() {
 
       <TaskForm addTask={addTask} />
 
-      <p>{tasks.length} tache(s)</p>
+      {tasks.length>0 && (
+        <p>{tasks.length} tache(s) </p>
+      )}
       <TaskList tasks={tasks} />
     </div>
   );

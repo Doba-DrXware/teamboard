@@ -1,7 +1,7 @@
 export default function
 TaskList({tasks}){
-    if (task.length === 0){
-        return <p>Aucunes tache</p>
+    if (tasks.length === 0){
+        return <p>Aucunes tache</p>;
     }
     return(
         <ul>
