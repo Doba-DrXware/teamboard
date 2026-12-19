@@ -2,8 +2,10 @@
 import { useTasks } from './hooks/useTasks';
 import TaskForm from './hooks/TaskForm';
 import './styles.css';
+import TaskList from './hooks/TaskList';
 
 export default function App() {
+  
   const { tasks, addTask } = useTasks();
 
   return (
@@ -13,6 +15,7 @@ export default function App() {
       <TaskForm addTask={addTask} />
 
       <p>{tasks.length} tache(s)</p>
+      <TaskList tasks={tasks} />
     </div>
   );
 }
